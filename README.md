@@ -1,12 +1,13 @@
-# Frontend Mentor - QR code component solution
+# Frontend Mentor - Blog preview card solution
 
-This is a solution to the [QR code component challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/qr-code-component-iux_sIO_H). Frontend Mentor challenges help you improve your coding skills by building realistic projects. 
+This is a solution to the [Blog preview card challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/blog-preview-card-ckPaj01IcS). Frontend Mentor challenges help you improve your coding skills by building realistic projects. 
 
 ## Table of contents
 
-- [Frontend Mentor - QR code component solution](#frontend-mentor---qr-code-component-solution)
+- [Frontend Mentor - Blog preview card solution](#frontend-mentor---blog-preview-card-solution)
   - [Table of contents](#table-of-contents)
   - [Overview](#overview)
+    - [The challenge](#the-challenge)
     - [Screenshot](#screenshot)
     - [Links](#links)
   - [My process](#my-process)
@@ -20,14 +21,20 @@ This is a solution to the [QR code component challenge on Frontend Mentor](https
 
 ## Overview
 
+### The challenge
+
+Users should be able to:
+
+- See hover and focus states for all interactive elements on the page
+
 ### Screenshot
 
-![screenshot](imgs/screenshot.png)
+![screenshot](assets/images/screenshot.png)
 
 ### Links
 
-- Solution URL: [qr code component solution](https://github.com/MoSokara/qr_code_component.git)
-- Live Site URL: [Add live site URL here](https://your-live-site-url.com)
+- Solution URL: [blog preview card solution](https://github.com/MoSokara/blog_preview_card.git)
+- Live Site URL: [live site](https://mosokara.github.io/blog_preview_card/)
 
 ## My process
 
@@ -49,74 +56,55 @@ Through this project, I improved:
 Example of a clean structure I focused on:
 
 ```html
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>QR code component solution</title>
-    <link rel="stylesheet" href="styles.css" />
-    <link
-      rel="shortcut icon"
-      href="imgs/favicon-32x32.png"
-      type="image/x-icon"
+<div class="card">
+  <img
+    class="blog-image"
+    src="./assets/images/illustration-article.svg"
+    alt="Web 3.0 image"
+  />
+  <div class="content">
+    <span class="category">Learning</span>
+    <span class="publish-date">Published 21 Dec 2023</span>
+    <h1 class="title">HTML & CSS foundations</h1>
+    <p class="description">
+      These languages are the backbone of every website, defining structure,
+      content, and presentation.
+    </p>
+  </div>
+  <div class="author">
+    <img
+      class="userpic"
+      src="./assets/images/image-avatar.webp"
+      alt="Greg Hooper profile picture"
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body>
-    <div class="component">
-      <img src="imgs/image-qr-code.png" alt="qr code image" />
-      <h1>Improve your front-end skills by building projects</h1>
-      <p>
-        Scan the QR code to visit Frontend Mentor and take your coding skills to
-        the next level
-      </p>
-    </div>
-  </body>
-</html>
-
+    <span class="authorname">Greg Hooper</span>
+  </div>
+</div>
 ```
 ```css
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Outfit', Arial, Helvetica, sans-serif;
-}
-
-body {
+.card {
+    background-color: #fff;
+    width: 384px;
+    padding: 24px;
+    border-radius: 20px;
+    border: 1px solid #111;
+    box-shadow: 8px 8px black;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: hsl(212, 45%, 89%);
-    height: 100vh;
+    flex-direction: column;
+    gap: 24px;
+    cursor: pointer;
+    transition: 600ms ease;
 }
 
-.component {
-    text-align: center;
-    padding: 20px;
-    width: 300px;
-    background-color: white;
-    border-radius: 10px;
+.card:hover {
+    box-shadow: 12px 12px black;
 }
 
-img {
-    max-width: 100%;
-    border-radius: 10px;
-}
-
-h1 {
-    font-size: 20px;
-    margin: 10px 0;
-}
-
-p {
-    font-size: 15px;
+@media (max-width: 767px) {
+    .card {
+        width: 320px;
+        padding: 16px;
+    }
 }
 ```
 
